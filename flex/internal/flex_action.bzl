@@ -144,6 +144,7 @@ def flex_action(ctx):
         ),
         mnemonic = "Flex",
         progress_message = "Flex {}".format(ctx.label),
+        exec_group = "flex",
     )
 
     return struct(

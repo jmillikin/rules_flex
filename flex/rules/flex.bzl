@@ -60,4 +60,9 @@ flex(
 """,
     attrs = flex_action_attrs({}),
     toolchains = FLEX_ACTION_TOOLCHAINS,
+    exec_groups = {
+        "flex": exec_group(
+            toolchains = FLEX_ACTION_TOOLCHAINS,
+        ),
+    },
 )

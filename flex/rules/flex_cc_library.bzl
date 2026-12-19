@@ -224,4 +224,9 @@ for more details.
     ],
     toolchains = FLEX_ACTION_TOOLCHAINS,
     fragments = ["cpp"],
+    exec_groups = {
+        "flex": exec_group(
+            toolchains = FLEX_ACTION_TOOLCHAINS,
+        ),
+    },
 )
