@@ -143,6 +143,10 @@ def _flex_repository(ctx):
     ))
     ctx.file("rules_flex_internal/BUILD.bazel", _RULES_FLEX_INTERNAL_BUILD)
 
+    if hasattr(ctx, "repo_metadata"):
+        return ctx.repo_metadata(reproducible = True)
+    return None
+
 flex_repository = repository_rule(
     implementation = _flex_repository,
     doc = """

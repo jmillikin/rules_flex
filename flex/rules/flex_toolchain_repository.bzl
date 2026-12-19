@@ -46,6 +46,10 @@ def _flex_toolchain_repository(ctx):
         flex_repo = repr(ctx.attr.flex_repository),
     ))
 
+    if hasattr(ctx, "repo_metadata"):
+        return ctx.repo_metadata(reproducible = True)
+    return None
+
 flex_toolchain_repository = repository_rule(
     implementation = _flex_toolchain_repository,
     doc = """

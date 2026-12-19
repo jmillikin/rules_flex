@@ -20,12 +20,15 @@ load("//flex/internal:versions.bzl", "VERSION_URLS")
 load("//flex/rules:flex_repository.bzl", "flex_repository")
 load(":testutil.bzl", "rules_flex_testutil")
 
-def _rules_flex_testutil_ext(_module_ctx):
+def _rules_flex_testutil_ext(module_ctx):
     rules_flex_testutil(name = "rules_flex_testutil")
     for version in VERSION_URLS:
         flex_repository(
             name = "flex_v{}".format(version),
             version = version,
         )
+    return module_ctx.extension_metadata(
+        reproducible = True,
+    )
 
 rules_flex_testutil_ext = module_extension(_rules_flex_testutil_ext)

@@ -49,6 +49,10 @@ def _flex_toolchains_repo_impl(ctx):
             flex_lexer_h = repr(str(flex_lexer_h)),
         ))
 
+    if hasattr(ctx, "repo_metadata"):
+        return ctx.repo_metadata(reproducible = True)
+    return None
+
 _flex_toolchains_repo = repository_rule(
     implementation = _flex_toolchains_repo_impl,
     attrs = {

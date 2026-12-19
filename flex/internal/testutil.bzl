@@ -44,4 +44,8 @@ def _rules_flex_testutil(ctx):
     ctx.file("BUILD.bazel", _BUILD)
     ctx.file("toolchains/BUILD.bazel", _TOOLCHAINS_BUILD)
 
+    if hasattr(ctx, "repo_metadata"):
+        return ctx.repo_metadata(reproducible = True)
+    return None
+
 rules_flex_testutil = repository_rule(_rules_flex_testutil)
